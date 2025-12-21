@@ -1,5 +1,5 @@
 ############################################################
-# outputs.tf - Useful outputs for Wiz GCP exercise
+# outputs-unsecure.tf - Useful outputs for Wiz GCP exercise
 ############################################################
 
 output "vm_ip" {

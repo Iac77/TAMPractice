@@ -1,0 +1,31 @@
+name: Terraform Secure Deploy
+
+on:
+  push:
+    paths:
+      - 'infra/securedemo/**'
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v2
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ secrets.GCP_PROJECT }}
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Terraform Init
+        working-directory: infra/securedemo
+        run: terraform init
+
+      - name: Terraform Apply (Secure)
+        working-directory: infra/securedemo
+        run: terraform apply -auto-approve \
+          -var="project_id=${{ secrets.GCP_PROJECT }}" \
+          -var="region=${{ secrets.GCP_REGION }}"

@@ -1,5 +1,5 @@
 ############################################################
-# provider.tf - GCP provider configuration
+# provider-unsecure.tf - GCP provider configuration
 ############################################################
 
 terraform {
@@ -17,11 +17,13 @@ terraform {
 }
 
 provider "google" {
-  project = var.project_id
-  region  = var.region
+  project     = var.project_id
+  region      = var.region
+  credentials = file("${path.module}/key.json")
 }
 
 provider "google-beta" {
-  project = var.project_id
-  region  = var.region
+  project     = var.project_id
+  region      = var.region
+  credentials = file("${path.module}/key.json")
 }

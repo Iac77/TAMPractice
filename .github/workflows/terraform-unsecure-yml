@@ -1,0 +1,23 @@
+name: Terraform Unsecure Deploy
+
+on:
+  push:
+    paths:
+      - 'infra/unsecuredemo/**'
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v2
+
+      - name: Terraform Init
+        working-directory: infra/unsecuredemo
+        run: terraform init
+
+      - name: Terraform Apply (Unsecure)
+        working-directory: infra/unsecuredemo
+        run: terraform apply -auto-approve

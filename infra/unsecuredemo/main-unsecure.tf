@@ -1,5 +1,5 @@
 ############################################################
-# main.tf - Terraform template for Wiz GCP exercise
+# main-unsecure.tf - Terraform template for Wiz GCP exercise
 # Author: Iacopo Cordaro
 # Purpose: Deploy VPC, GKE cluster, VM with MongoDB, and GCS bucket
 ############################################################
@@ -148,19 +148,4 @@ resource "google_storage_bucket_iam_member" "public_read" {
   bucket = google_storage_bucket.wiz_backups.name
   role   = "roles/storage.objectViewer"
   member = "allUsers"
-}
-
-# ----------------------------------------------------------
-# Outputs
-# ----------------------------------------------------------
-output "vm_ip" {
-  value = google_compute_instance.wiz_vm.network_interface[0].access_config[0].nat_ip
-}
-
-output "bucket_name" {
-  value = google_storage_bucket.wiz_backups.name
-}
-
-output "cluster_name" {
-  value = google_container_cluster.wiz_gke.name
 }
