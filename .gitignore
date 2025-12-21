@@ -6,6 +6,10 @@
 *.dylib
 *.env
 
+# Local .terraform directories
+.terraform/
+**/.terraform/
+
 # Test binary, built with `go test -c`
 *.test
 
