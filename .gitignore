@@ -17,7 +17,7 @@
 *.out
 
 # Ignore infra.json files
-infra/key.json
+infra/unsecuredemo/key.json
 
 # Dependency directories (remove the comment below to include it)
 vendor/
